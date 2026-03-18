@@ -1,0 +1,104 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: VitaTrack
+
+  # ── DATABASE (SQL Server 2019) ─────────────────────────────────────────────
+  # KHONG CAN THAY DOI - da dung thong tin ban cung cap
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=DB_VitaTrack;encrypt=false;trustServerCertificate=true
+    username: user2
+    password: "123456789"
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: always
+
+  # ── MAIL (Gmail) ───────────────────────────────────────────────────────────
+  # BUOC 1: Dung Gmail cua ban (vd: nguyenvana@gmail.com)
+  # BUOC 2: Bat 2-Step Verification tai myaccount.google.com/security
+  # BUOC 3: Tao App Password tai myaccount.google.com/apppasswords
+  #         (chon App: Mail, Device: Windows Computer) -> copy 16 ky tu
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: your_gmail@gmail.com       # << THAY BANG GMAIL CUA BAN
+    password: abcd efgh ijkl mnop        # << THAY BANG APP PASSWORD 16 KY TU
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# ── JWT ───────────────────────────────────────────────────────────────────────
+# KHONG CAN THAY DOI - chi la secret key de ma hoa token
+jwt:
+  secret: VitaTrackJWTSecretKeyMustBeAtLeast256BitsLongForHS256Algorithm2024
+  expiration-ms: 86400000
+  refresh-expiration-ms: 604800000
+
+# ── CLOUDINARY (luu tru anh) ──────────────────────────────────────────────────
+# BUOC 1: Dang ky mien phi tai cloudinary.com (khong can the)
+# BUOC 2: Vao Dashboard -> copy 3 gia tri: Cloud name, API Key, API Secret
+cloudinary:
+  cloud-name: your_cloud_name    # << vd: dq1abc2xy
+  api-key: your_api_key          # << vd: 123456789012345
+  api-secret: your_api_secret    # << vd: aBcDeFgHiJkLmNoPqRsTuVwXyZ
+
+# ── OPENAI (AI phan tich anh mon an, chatbot) ─────────────────────────────────
+# BUOC 1: Dang nhap tai platform.openai.com
+# BUOC 2: Vao API Keys -> Create new secret key -> copy
+# LUU Y: Can co credit trong tai khoan (co the mua $5 de dung)
+openai:
+  api-key: sk-your_openai_key_here   # << bat dau bang "sk-"
+  base-url: https://api.openai.com/v1
+  model: gpt-4o-mini
+  vision-model: gpt-4o
+  max-tokens: 1000
+
+# ── GOOGLE FIT (dong bo thiet bi deo) ────────────────────────────────────────
+# Chi can neu muon dung tinh nang dong bo Google Fit
+# Neu chua can: de nguyen gia tri mac dinh, BE van chay binh thuong
+google:
+  fit:
+    client-id: your_google_client_id
+    client-secret: your_google_client_secret
+
+# ── CORS (cho phep FE ket noi den BE) ────────────────────────────────────────
+# KHONG CAN THAY DOI tru khi FE chay o port khac
+cors:
+  allowed-origins: >-
+    http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173
+
+# ── APP SETTINGS ──────────────────────────────────────────────────────────────
+app:
+  frontend-url: http://localhost:5173
+  password-reset-token-expiry-minutes: 30
+  bmi-underweight-threshold: 18.5
+  bmi-obese-threshold: 30.0
+  calorie-overage-alert-percent: 1.20
+
+logging:
+  level:
+    com.vitatrack: DEBUG
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
